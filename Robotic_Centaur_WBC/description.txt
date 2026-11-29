@@ -1,0 +1,3 @@
+wholebody control of the robot and manipulation of a custom Morphology of a centaur (28 DOF)
+
+https://github.com/Xygarde69/Robotic_centaur_WBC

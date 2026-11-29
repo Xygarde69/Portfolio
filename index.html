@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krishna Shandilya · The Robot Revue</title>
+  <meta name="description" content="Legged robots, whole-body control and learned locomotion, built for one reason: to make somebody smile.">
+  <meta name="theme-color" content="#111111">
+  <link rel="preload" href="assets/fonts/monsieur-la-doulaise-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mr-dafoe-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/rye-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function (r) {
+      r.classList.add("js");
+      if (/[?&]still\b/.test(location.search)) r.classList.add("still");
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#prologue">Skip the fanfare</a>
+
+  <!-- ===================== TICKER ===================== -->
+  <div class="ticker ticker--top" aria-hidden="true">
+    <div class="ticker__track">
+      <span>★ Now Showing ★ The Robot Revue ★ Legged Robots ★ Whole-Body Control ★ Learned Locomotion ★ Animatronics ★ Gearboxes Made By Hand ★ One Policy, Many Dogs ★ A Centaur With 28 Joints ★ Byte01 ★ OnePolicy ★ Robotic Centaur ★&nbsp;</span>
+      <span>★ Now Showing ★ The Robot Revue ★ Legged Robots ★ Whole-Body Control ★ Learned Locomotion ★ Animatronics ★ Gearboxes Made By Hand ★ One Policy, Many Dogs ★ A Centaur With 28 Joints ★ Byte01 ★ OnePolicy ★ Robotic Centaur ★&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ===================== THE GRAND MARQUEE ===================== -->
+  <header class="hero" id="top">
+    <div class="sunburst" aria-hidden="true"></div>
+    <div class="halftone" aria-hidden="true"></div>
+
+    <nav class="nav" aria-label="Main">
+      <a class="stub" href="#acts">The Acts</a>
+      <a class="stub stub--b" href="#crew">The Crew</a>
+      <a class="stub stub--c" href="#telegram">Telegram</a>
+      <a class="stub stub--d" href="https://github.com/Xygarde69" rel="me">GitHub</a>
+    </nav>
+
+    <div class="marquee">
+      <div class="bulbs" aria-hidden="true"></div>
+      <p class="ribbon"><span>★ A Robot Picture in Three Acts ★</span></p>
+      <h1 class="name">
+        <span class="name__first">Krishna</span>
+        <span class="name__last">Shandilya</span>
+      </h1>
+      <p class="tagline">builds robots for one reason <em>— to make somebody smile!</em></p>
+      <p class="billing">Legged Robots · Whole-Body Control · Animatronics</p>
+    </div>
+
+    <!-- stickers -->
+    <div class="burst burst--a sticker" aria-hidden="true"><span>Now<br>Showing!</span></div>
+    <figure class="reel sticker reel--hero" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/reels/plane-crazy.jpg" data-src="assets/reels/plane-crazy.mp4"></video><figcaption>Plane Crazy · 1928</figcaption></figure>
+    <div class="stamp sticker" aria-hidden="true">Est.<br><b>MMXXVI</b><br>Workshop</div>
+    <div class="ticket sticker" aria-hidden="true"><span>Admit</span><b>One</b><small>No. 000013</small></div>
+    <p class="scrawl scrawl--a" aria-hidden="true">click everybody!</p>
+    <p class="scrawl scrawl--b" aria-hidden="true">Robot No. 5, 1941 →</p>
+
+    <!-- the cast on stage -->
+    <picture class="robot-cutout" title="Robot No. 5, 1941. Click him.">
+      <source srcset="assets/reels/robot-no5-still.webp" media="(prefers-reduced-motion: reduce)">
+      <img src="assets/reels/robot-no5.webp" width="362" height="410" alt="Robot No. 5, a boxy 1941 cartoon robot, stepping and turning on the stage.">
+    </picture>
+    <canvas class="cast cast--hero-balls" data-cast="cannonballs" aria-hidden="true" title="Go on, scare them"></canvas>
+    <canvas class="cast cast--hero-hat" data-cast="tophat" aria-hidden="true" title="Wind him up"></canvas>
+    <div class="stage-floor" aria-hidden="true"></div>
+
+    <!-- the projection booth -->
+    <aside class="booth" aria-label="Projection booth">
+      <p class="booth__title">The Booth</p>
+      <div class="booth__row">
+        <div class="ctl">
+          <hose-toggle class="hose" id="band-toggle" label="Play the band"></hose-toggle>
+          <p class="ctl__label">Strike up the band!</p>
+        </div>
+        <div class="ctl">
+          <hose-slider class="hose" id="speed" label="Projector speed" min="25" max="300" step="5" value="100"></hose-slider>
+          <p class="ctl__label">Projector speed %</p>
+        </div>
+      </div>
+      <p class="line" data-line-of="band-toggle speed" aria-live="polite">Flip the bulb for music. Yank the trombone for speed.</p>
+      <button class="drop" type="button" id="drop-all">Drop every sticker!</button>
+    </aside>
+  </header>
+
+  <main>
+    <div class="cross" aria-hidden="true">
+      <div class="ticker ticker--x1" aria-hidden="true"><div class="ticker__track"><span>✺ Legged Robots ✺ Gearboxes ✺ Actuators ✺ Policies ✺ Simulation ✺ Hardware ✺ Animatronics ✺&nbsp;</span><span>✺ Legged Robots ✺ Gearboxes ✺ Actuators ✺ Policies ✺ Simulation ✺ Hardware ✺ Animatronics ✺&nbsp;</span></div></div>
+      <div class="ticker ticker--x2 ticker--light" aria-hidden="true"><div class="ticker__track ticker__track--rev"><span>◆ Byte01 ◆ OnePolicy ◆ Robotic Centaur ◆ Next Tech Lab ◆ SRM Team Robocon ◆&nbsp;</span><span>◆ Byte01 ◆ OnePolicy ◆ Robotic Centaur ◆ Next Tech Lab ◆ SRM Team Robocon ◆&nbsp;</span></div></div>
+    </div>
+    <!-- ===================== PROLOGUE ===================== -->
+    <section class="prologue" id="prologue">
+      <div class="overprint" aria-hidden="true" data-words="GEARS LEGS SERVO TORQUE GAIT"></div>
+      <div class="gearbox" aria-hidden="true" data-gears="3"></div>
+      <div class="notes">
+        <aside class="mnote mnote--type"><b>Memo No. 1</b>Byte01 weighs 13&nbsp;kg. All of it on four legs.</aside>
+        <aside class="mnote mnote--hand">custom gearboxes!</aside>
+        <aside class="mnote mnote--type"><b>Workshop rule</b>It has to stand up before it can be charming.</aside>
+      </div>
+      <canvas class="cast cameo cameo--left" data-cast="dog" aria-hidden="true" title="Psst"></canvas>
+      <figure class="reel sticker reel--prologue" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/reels/skeleton-stretch.jpg" data-src="assets/reels/skeleton-stretch.mp4"></video><figcaption>The Skeleton Dance · 1929</figcaption></figure>
+      <div class="scroll-paper">
+        <h2 class="script-h ransom">Once upon a workshop…</h2>
+        <p class="dropcap">Some machines are built to be fast. Some are built to be strong. I want to build the ones that make people <strong>smile</strong> when they walk into the room.</p>
+        <p>Getting there means doing the unglamorous parts well. I design legged robots, pick their motors, build their gearboxes, and write the controllers and learned policies that teach them to walk. A robot can't be charming if it can't stand up.</p>
+        <p>At <strong>Next Tech Lab</strong> that's the actual research brief: animatronics and characters built to make people smile.</p>
+        <div class="pledge">
+          <hose-checkbox class="hose" id="pledge">I want a robot that makes me smile</hose-checkbox>
+          <div>
+            <p class="pledge__label">Tick if you want a robot that makes <em>you</em> smile</p>
+            <p class="line" data-line-of="pledge" aria-live="polite">He'll tick it himself. He insists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cross" aria-hidden="true">
+      <div class="ticker ticker--x2 ticker--light" aria-hidden="true"><div class="ticker__track ticker__track--rev"><span>● Act I ● Act II ● Act III ● Hardware ● Simulation ● Control ●&nbsp;</span><span>● Act I ● Act II ● Act III ● Hardware ● Simulation ● Control ●&nbsp;</span></div></div>
+    </div>
+    <div class="ticker ticker--tilt" aria-hidden="true">
+      <div class="ticker__track ticker__track--rev">
+        <span>✦ Three Acts ✦ Real Hardware ✦ Real Simulation ✦ AK60 Actuators ✦ MuJoCo-Warp ✦ PPO ✦ 28 DOF ✦ 4,096 Bodies ✦&nbsp;</span>
+        <span>✦ Three Acts ✦ Real Hardware ✦ Real Simulation ✦ AK60 Actuators ✦ MuJoCo-Warp ✦ PPO ✦ 28 DOF ✦ 4,096 Bodies ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ===================== THE ACTS ===================== -->
+    <section class="acts" id="acts" aria-labelledby="acts-h">
+      <div class="overprint" aria-hidden="true" data-words="POLICY JOINTS PPO MUJOCO ACTUATOR GAIT TORQUE"></div>
+      <div class="gearbox" aria-hidden="true" data-gears="4"></div>
+      <div class="notes">
+        <aside class="mnote mnote--type"><b>Training log</b>4,096 robots, every one different. One policy. 1,200 PPO iterations.</aside>
+        <aside class="mnote mnote--hand">it never saw the same body twice</aside>
+        <aside class="mnote mnote--type"><b>Spec sheet</b>51 actor inputs. Exports to ONNX for deployment.</aside>
+        <aside class="mnote mnote--hand">walks Spot, ANYmal, Barkour &amp; Go2 too →</aside>
+        <aside class="mnote mnote--type"><b>Centaur</b>28 DOF. Legs and arms, one controller.</aside>
+      </div>
+      <canvas class="cast cameo cameo--right" data-cast="cannonballs" aria-hidden="true" title="Boo!"></canvas>
+      <figure class="reel sticker reel--acts" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/reels/willie-teeth.jpg" data-src="assets/reels/willie-teeth.mp4"></video><figcaption>Steamboat Willie · 1928</figcaption></figure>
+      <h2 class="script-h script-h--huge ransom" id="acts-h">The Acts</h2>
+      <canvas class="cast cast--balls" data-cast="cannonballs" aria-hidden="true" title="Boo!"></canvas>
+
+      <div class="headliner">
+        <hose-radio class="hose" id="headliner" label="Pick tonight's headliner">
+          <option value="act-1" selected>Byte01</option>
+          <option value="act-2">OnePolicy</option>
+          <option value="act-3">Centaur</option>
+        </hose-radio>
+        <div>
+          <p class="headliner__label">Pick tonight's headliner!</p>
+          <p class="line" data-line-of="headliner" aria-live="polite">Wake one up and the curtain goes to his act.</p>
+        </div>
+      </div>
+
+      <!-- ACT I -->
+      <article class="act" id="act-1">
+        <p class="act__no" aria-hidden="true">Act I</p>
+        <div class="act__poster">
+          <canvas class="cast cameo cameo--behind" data-cast="tophat" aria-hidden="true" title="Wind him up"></canvas>
+          <figure class="photo">
+            <span class="tape tape--l" aria-hidden="true"></span><span class="tape tape--r" aria-hidden="true"></span>
+            <img src="assets/img/byte01.webp" width="702" height="440" alt="Byte01, a black quadruped robot with four jointed legs and round feet, standing on a lab floor." loading="lazy" decoding="async">
+            <figcaption>Byte01, live on the lab floor</figcaption>
+          </figure>
+          <div class="burst burst--spec sticker" aria-hidden="true"><span>13<br>kg!</span></div>
+          <div class="burst burst--spec2 sticker" aria-hidden="true"><span>Holo-<br>nomic</span></div>
+        </div>
+        <div class="act__bill">
+          <h3 class="act__title">Byte01</h3>
+          <p class="act__sub">the four-legged friend</p>
+          <p class="note">A 13&nbsp;kg quadruped I built from the motors up. It runs on <b>AK60 actuators</b> driving <b>custom gearboxes</b>, and it moves holonomically: forward, sideways, and turning on the spot across a flat floor, in any combination.</p>
+          <ul class="tags">
+            <li>13 kg</li><li>AK60 + custom gearboxes</li><li>Holonomic, planar</li>
+          </ul>
+          <div class="play">
+            <div class="play__item">
+              <hose-rating class="hose" label="Rate Byte01"></hose-rating>
+              <p class="line" aria-live="polite">Rate it. Wake the stars.</p>
+            </div>
+            <div class="play__item play__item--tip">
+              <hose-tooltip class="hose" text="Moves any direction, no turning first" label="What does holonomic mean?"></hose-tooltip>
+              <p class="line">What's “holonomic”?</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ACT II -->
+      <article class="act act--flip" id="act-2">
+        <p class="act__no" aria-hidden="true">Act II</p>
+        <div class="act__poster">
+          <figure class="photo">
+            <span class="tape tape--l" aria-hidden="true"></span><span class="tape tape--r" aria-hidden="true"></span>
+            <img src="assets/img/onepolicy.webp" width="835" height="459" alt="Four simulation views: Spot and ANYmal on rough terrain, and two smaller quadrupeds, all walking with the same policy." loading="lazy" decoding="async">
+            <figcaption>One checkpoint, four different robots</figcaption>
+          </figure>
+          <div class="burst burst--spec sticker" aria-hidden="true"><span>4,096<br>Dogs!</span></div>
+          <div class="burst burst--spec2 sticker" aria-hidden="true"><span>Zero<br>Shot</span></div>
+        </div>
+        <div class="act__bill">
+          <h3 class="act__title">OnePolicy</h3>
+          <p class="act__sub">one brain for every dog</p>
+          <p class="note">A single velocity-tracking policy trained on <b>4,096 procedurally generated quadrupeds</b> at once, each with its own body size, leg lengths, masses and inertias. It never saw the same body twice, so it learned to walk instead of memorising one robot. The same checkpoint then walks robots it was never trained on: Unitree Go2, Go1 and A1, Spot, ANYmal and Barkour.</p>
+          <ul class="tags">
+            <li>4,096 bodies</li><li>¼× to 4× Go2</li><li>PPO · MuJoCo-Warp</li>
+          </ul>
+          <div class="play">
+            <div class="play__item">
+              <hose-rating class="hose" label="Rate OnePolicy"></hose-rating>
+              <p class="line" aria-live="polite">Rate it. Wake the stars.</p>
+            </div>
+            <div class="play__item play__item--tip">
+              <hose-tooltip class="hose" text="PPO: a reinforcement learning method" label="What is PPO?"></hose-tooltip>
+              <p class="line">What's “PPO”?</p>
+            </div>
+          </div>
+          <a class="admit" href="https://github.com/Xygarde69/OnePolicy"><span>Admit one</span><b>Read the code</b></a>
+        </div>
+      </article>
+
+      <!-- ACT III -->
+      <article class="act" id="act-3">
+        <p class="act__no" aria-hidden="true">Act III</p>
+        <div class="act__poster">
+          <canvas class="cast cameo cameo--behind cameo--behind-dog" data-cast="dog" aria-hidden="true" title="Psst"></canvas>
+          <figure class="photo">
+            <span class="tape tape--l" aria-hidden="true"></span><span class="tape tape--r" aria-hidden="true"></span>
+            <img src="assets/img/centaur.webp" width="1100" height="924" alt="A white centaur robot in simulation: a four-legged base with an upright torso and two articulated arms." loading="lazy" decoding="async">
+            <figcaption>The centaur, reaching</figcaption>
+          </figure>
+          <div class="burst burst--spec sticker" aria-hidden="true"><span>28<br>Joints!</span></div>
+          <div class="burst burst--spec2 sticker" aria-hidden="true"><span>Arms<br>+ Legs</span></div>
+        </div>
+        <div class="act__bill">
+          <h3 class="act__title">The Centaur</h3>
+          <p class="act__sub">four legs to stand on, two arms to help</p>
+          <p class="note">A custom centaur morphology: a quadruped base carrying a torso and two arms, <b>28 degrees of freedom</b>. I wrote <b>whole-body control</b> for it, so walking and manipulation are solved together, in one body, instead of a leg controller and an arm controller arguing with each other.</p>
+          <ul class="tags">
+            <li>28 DOF</li><li>Whole-body control</li><li>Locomotion + manipulation</li>
+          </ul>
+          <div class="play">
+            <div class="play__item">
+              <hose-rating class="hose" label="Rate the centaur"></hose-rating>
+              <p class="line" aria-live="polite">Rate it. Wake the stars.</p>
+            </div>
+            <div class="play__item play__item--tip">
+              <hose-tooltip class="hose" text="Legs and arms planned as one system" label="What is whole-body control?"></hose-tooltip>
+              <p class="line">What's “whole-body”?</p>
+            </div>
+          </div>
+          <a class="admit" href="https://github.com/Xygarde69/Robotic_centaur_WBC"><span>Admit one</span><b>Read the code</b></a>
+        </div>
+      </article>
+    </section>
+
+    <div class="ticker ticker--tilt ticker--tilt-b" aria-hidden="true">
+      <div class="ticker__track">
+        <span>✺ Starring ✺ Next Tech Lab ✺ SRM Team Robocon ✺ All India Rank 8 ✺ Animatronics ✺ Competition Robots ✺&nbsp;</span>
+        <span>✺ Starring ✺ Next Tech Lab ✺ SRM Team Robocon ✺ All India Rank 8 ✺ Animatronics ✺ Competition Robots ✺&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="cross" aria-hidden="true">
+      <div class="ticker ticker--x1" aria-hidden="true"><div class="ticker__track"><span>✦ The Crew ✦ Next Tech Lab ✦ SRM Team Robocon ✦ All India Rank 8 ✦&nbsp;</span><span>✦ The Crew ✦ Next Tech Lab ✦ SRM Team Robocon ✦ All India Rank 8 ✦&nbsp;</span></div></div>
+      <div class="ticker ticker--x2 ticker--light" aria-hidden="true"><div class="ticker__track ticker__track--rev"><span>✶ Animatronics ✶ Characters ✶ Competition Robots ✶ ABU Robocon ✶&nbsp;</span><span>✶ Animatronics ✶ Characters ✶ Competition Robots ✶ ABU Robocon ✶&nbsp;</span></div></div>
+    </div>
+
+    <!-- ===================== THE CREW ===================== -->
+    <section class="crew" id="crew" aria-labelledby="crew-h">
+      <div class="overprint" aria-hidden="true" data-words="CREW LAB ROBOCON RANK EIGHT"></div>
+      <div class="gearbox" aria-hidden="true" data-gears="3"></div>
+      <div class="notes">
+        <aside class="mnote mnote--type"><b>Lab note</b>Next Tech Lab: run by students. QS award-winning.</aside>
+        <aside class="mnote mnote--hand">All India Rank 8!</aside>
+      </div>
+      <canvas class="cast cameo cameo--left" data-cast="tophat" aria-hidden="true" title="Wind him up"></canvas>
+      <canvas class="cast cast--hat" data-cast="tophat" aria-hidden="true" title="Wind him up"></canvas>
+      <h2 class="script-h script-h--huge ransom" id="crew-h">The Crew</h2>
+      <p class="crew__sub">in order of appearance</p>
+      <ul class="credits">
+        <li class="credit">
+          <span class="credit__role">Animatronics &amp; character research</span>
+          <span class="credit__org">Next Tech Lab</span>
+          <span class="credit__note">A QS award-winning research lab run entirely by students. We build animatronics and characters whose whole job is to make people smile.</span>
+          <span class="burst burst--crew sticker" aria-hidden="true"><span>QS<br>Award!</span></span>
+        </li>
+        <li class="credit">
+          <span class="credit__role">Competition robotics</span>
+          <span class="credit__org">SRM Team Robocon</span>
+          <span class="credit__note">SRM's team for ABU Robocon. We finished with an All India Rank of 8.</span>
+          <span class="burst burst--crew burst--crew-b sticker" aria-hidden="true"><span>Rank<br>#8!</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="cross" aria-hidden="true">
+      <div class="ticker ticker--x1" aria-hidden="true"><div class="ticker__track"><span>✉ Telegram ✉ Telegram ✉ Telegram ✉ Write In ✉ Sign The Guestbook ✉&nbsp;</span><span>✉ Telegram ✉ Telegram ✉ Telegram ✉ Write In ✉ Sign The Guestbook ✉&nbsp;</span></div></div>
+      <div class="ticker ticker--x2 ticker--light" aria-hidden="true"><div class="ticker__track ticker__track--rev"><span>☎ GitHub ☎ Xygarde69 ☎ OnePolicy ☎ Robotic_centaur_WBC ☎&nbsp;</span><span>☎ GitHub ☎ Xygarde69 ☎ OnePolicy ☎ Robotic_centaur_WBC ☎&nbsp;</span></div></div>
+    </div>
+
+    <!-- ===================== TELEGRAM ===================== -->
+    <section class="telegram" id="telegram" aria-labelledby="tel-h">
+      <div class="overprint" aria-hidden="true" data-words="HELLO WRITE TELEGRAM STOP"></div>
+      <div class="gearbox" aria-hidden="true" data-gears="3"></div>
+      <div class="notes">
+        <aside class="mnote mnote--hand">sign it, then bop him</aside>
+      </div>
+      <canvas class="cast cameo cameo--right" data-cast="dog" aria-hidden="true" title="Psst"></canvas>
+      <figure class="reel sticker reel--telegram" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/reels/willie-wheel.jpg" data-src="assets/reels/willie-wheel.mp4"></video><figcaption>Steamboat Willie · 1928</figcaption></figure>
+      <h2 class="script-h script-h--huge ransom" id="tel-h">Send a Telegram!</h2>
+      <p class="telegram__lede">Got a robot that should make someone smile? I'm happiest building one, from the gearbox to the gait.</p>
+      <div class="telegram__desk">
+        <div class="guest">
+          <p class="guest__label">Sign the guestbook</p>
+          <hose-input class="hose" id="guest" label="Your name" placeholder="Your name, please…" maxlength="28"></hose-input>
+          <p class="line" data-line-of="guest" aria-live="polite">The pen hops on every letter.</p>
+          <p class="guest__hello" id="guest-hello" aria-live="polite"></p>
+        </div>
+        <div class="bop">
+          <p class="guest__label">Then bop him!</p>
+          <hose-button class="hose" id="bop">Open my GitHub</hose-button>
+          <p class="line" data-line-of="bop" aria-live="polite">Press him to open my GitHub.</p>
+        </div>
+      </div>
+      <a class="admit admit--big" href="https://github.com/Xygarde69" rel="me"><span>Admit one</span><b>github.com/Xygarde69</b></a>
+      <!-- TODO: add an email or LinkedIn ticket here -->
+      <p class="scrawl scrawl--d" aria-hidden="true">bop the dome →</p>
+    </section>
+
+    <div class="cross" aria-hidden="true">
+      <div class="ticker ticker--x1" aria-hidden="true"><div class="ticker__track"><span>★ The End ★ The End ★ The End ★ The End ★ The End ★ The End ★&nbsp;</span><span>★ The End ★ The End ★ The End ★ The End ★ The End ★ The End ★&nbsp;</span></div></div>
+      <div class="ticker ticker--x2 ticker--light" aria-hidden="true"><div class="ticker__track ticker__track--rev"><span>★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★&nbsp;</span><span>★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★ Fin ★&nbsp;</span></div></div>
+    </div>
+
+    <!-- ===================== THE END ===================== -->
+    <section class="finale" aria-label="The end">
+      <div class="finale__stage">
+        <div class="sunburst sunburst--finale" aria-hidden="true"></div>
+        <p class="finale__end">The End</p>
+        <p class="finale__sub">…of this reel. The next robot is already on the bench!</p>
+        <canvas class="cast cast--finale" data-cast="dog" aria-hidden="true" title="Encore!"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Krishna Shandilya · The cast is from <a href="https://github.com/Gitguy268/rubber-hose-revue">The Rubber Hose Revue</a> by Lucas Van De Weerd and <a href="https://github.com/finktheartist/rubber-hose-ui">Rubber Hose UI</a> by Justin Finkelman (both MIT). Physics by <a href="https://github.com/liabru/matter-js">Matter.js</a>, confetti by <a href="https://github.com/catdad/canvas-confetti">canvas-confetti</a>. Cartoon clips: <i>Steamboat Willie</i> (1928), <i>Plane Crazy</i> (1928) and <i>The Skeleton Dance</i> (1929), public domain in the US, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>. Robot No. 5 is cut out of <i>The Mechanical Monsters</i> (1941, Fleischer Studios), public domain, via the <a href="https://archive.org/details/superman_mechanical_monsters">Internet Archive</a>. This site is not affiliated with or endorsed by Disney or any other studio. <a href="#top">Back to the top!</a></p>
+  </footer>
+
+  <!-- companions that come down the page with you -->
+  <div class="companion companion--thermo" aria-hidden="true">
+    <hose-progress class="hose" id="thermo" label="How far down the page you are"></hose-progress>
+  </div>
+  <hose-toast class="hose companion companion--toast" id="toaster"></hose-toast>
+
+  <div class="pile" aria-hidden="true"></div>
+  <div class="margin-gears" aria-hidden="true"><div class="gearbox" data-gears="2" data-fixed="left"></div><div class="gearbox" data-gears="2" data-fixed="right"></div></div>
+  <div class="pows" aria-hidden="true"></div>
+  <canvas class="grain" aria-hidden="true"></canvas>
+
+  <!-- Characters: "The Rubber Hose Revue" by Lucas Van De Weerd, MIT. See assets/vendor/rubber-hose-revue/LICENSE -->
+  <script src="assets/vendor/rubber-hose-revue/revue.js" defer></script>
+  <!-- Controls drawn as characters: "Rubber Hose UI" by Justin Finkelman, MIT. See assets/vendor/rubber-hose-ui/LICENSE -->
+  <script src="assets/vendor/rubber-hose-ui/toggle.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/slider.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/progress.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/toast.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/rating.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/tooltip.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/button.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/checkbox.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/radio.js" defer></script>
+  <script src="assets/vendor/rubber-hose-ui/input.js" defer></script>
+  <!-- Physics for the sticker pile: Matter.js, MIT. Confetti: canvas-confetti, ISC. Licences in assets/vendor/ -->
+  <script src="assets/vendor/matter-js/matter.min.js" defer></script>
+  <script src="assets/vendor/canvas-confetti/confetti.browser.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
